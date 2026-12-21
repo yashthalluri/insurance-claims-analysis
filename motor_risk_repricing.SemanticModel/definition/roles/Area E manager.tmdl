@@ -1,0 +1,7 @@
+role 'Area E manager'
+	modelPermission: read
+
+	tablePermission Policies = [Area] == "E"
+
+	annotation PBI_Id = 3b6418d8b30942f08abe2165be195e2f
+

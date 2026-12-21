@@ -1,0 +1,4 @@
+relationship AutoDetected_8c002cef-493e-462a-8f9d-dc2c3f195f9d
+	fromColumn: Claims.IDpol
+	toColumn: Policies.IDpol
+

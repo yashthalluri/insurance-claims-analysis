@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "motor_risk_repricing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f35304a1-4cfc-4ac5-8498-252e61ad2e1d"
+  }
+}

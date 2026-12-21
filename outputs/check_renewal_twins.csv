@@ -1,0 +1,6 @@
+measure,pairs,distinct_policies_involved,pct_of_all_policies
+all_policies,678013,,
+"pairs (IDpol + 1,000,000 exists)",116464,232928,34.35
+"matching pairs (driver age +1, same Region, VehBrand, Area, VehGas)",16,32,0.0
+non-matching pairs,116448,,
+"chains of 3+ (IDpol, +1M, +2M all exist)",0,,

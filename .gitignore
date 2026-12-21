@@ -1,0 +1,16 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Data: download from OpenML and rebuild with checks/check_arff_to_csv.py (see README)
+data/*.csv
+data/raw/
+
+# Old Power BI file; the project is motor_risk_repricing.pbip
+motor_risk_repricing.pbix
+
+# Backups
+*_backups/
+*backup*/
+
+# Python cache
+__pycache__/

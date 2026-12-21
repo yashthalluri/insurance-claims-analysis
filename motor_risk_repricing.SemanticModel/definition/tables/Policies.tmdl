@@ -1,0 +1,281 @@
+table Policies
+	lineageTag: e8f260ce-b6d0-4ea6-a9b5-a3c7cf6bdde1
+
+	measure 'Total Exposure' = SUM(Policies[Exposure_capped])
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: 4599de0d-1f4c-4f82-923c-dfc799002f1d
+
+	measure 'Total Claims' = SUM(Policies[Claim_nb])
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: 41852090-3138-470d-9dcb-098b004221ac
+
+	measure 'Claim Frequency' = DIVIDE([Total Claims], [Total Exposure])
+		formatString: 0.0000
+		displayFolder: Key metrics
+		lineageTag: e636b387-a2a2-48b9-9667-d612892ec0eb
+
+	measure 'Severity (mean)' = CALCULATE(AVERAGE(Claims[ClaimAmount]), KEEPFILTERS(Policies[VehBrand] <> "B12" && NOT ISBLANK(Policies[VehBrand])))
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: f0b57afa-bd98-4ec6-bffa-9c4cace876a1
+
+	measure 'Severity (median)' = CALCULATE(MEDIAN(Claims[ClaimAmount]), KEEPFILTERS(Policies[VehBrand] <> "B12" && NOT ISBLANK(Policies[VehBrand])))
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: 6292977f-da2e-4d99-9076-458ed0fb5cfa
+
+	measure 'Severity (P95)' = CALCULATE(PERCENTILE.INC(Claims[ClaimAmount], 0.95), KEEPFILTERS(Policies[VehBrand] <> "B12" && NOT ISBLANK(Policies[VehBrand])))
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: db0bb79d-bdb3-4584-af5d-4221a8db84a1
+
+	measure 'Severity (capped)' =
+			VAR Cap =
+			    CALCULATE(
+			        PERCENTILE.INC(Claims[ClaimAmount], 0.95),
+			        REMOVEFILTERS(),
+			        Policies[VehBrand] <> "B12" && NOT ISBLANK(Policies[VehBrand])
+			    )
+			RETURN
+			    CALCULATE(
+			        AVERAGEX(Claims, MIN(Claims[ClaimAmount], Cap)),
+			        KEEPFILTERS(Policies[VehBrand] <> "B12" && NOT ISBLANK(Policies[VehBrand]))
+			    )
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: d30f6eae-9093-440c-a497-ae8ecf588d25
+
+	measure 'Cost per Policy-Year' = [Claim Frequency] * [Severity (mean)]
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: 01151fba-c042-4aa7-b651-5862db5dfdec
+
+	measure 'Cost per Policy-Year (capped)' = [Claim Frequency] * [Severity (capped)]
+		formatString: #,0
+		displayFolder: Key metrics
+		lineageTag: 500be4f6-52c0-4a1c-9ffb-a1392fe2b4fa
+
+	measure 'Claim Frequency FY' =
+			
+			VAR cutoff = [Exposure Cutoff Value]
+			RETURN CALCULATE([Claim Frequency], Policies[Exposure_capped] >= cutoff)
+		formatString: 0.000
+		lineageTag: c35c9d18-2d47-4844-8437-3a6016f25f01
+
+	column IDpol
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eace930-2017-4ea8-b537-e26b7c7914cf
+		summarizeBy: none
+		sourceColumn: IDpol
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimNb
+		dataType: int64
+		formatString: 0
+		lineageTag: f4dcf437-9e85-4cea-bf2b-f16958a427d8
+		summarizeBy: none
+		sourceColumn: ClaimNb
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exposure
+		dataType: double
+		lineageTag: 78f4e5e7-6b5c-4a50-844b-faad10f94950
+		summarizeBy: none
+		sourceColumn: Exposure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area
+		dataType: string
+		lineageTag: 3b58c564-ba1e-436e-a849-6c71f8ee3559
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehPower
+		dataType: int64
+		formatString: 0
+		lineageTag: 329a3eba-55c6-4c83-a97e-af53e903b130
+		summarizeBy: none
+		sourceColumn: VehPower
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehAge
+		dataType: int64
+		formatString: 0
+		lineageTag: 88f3678a-16b3-48e3-a1c0-4ba4e093682b
+		summarizeBy: none
+		sourceColumn: VehAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrivAge
+		dataType: int64
+		formatString: 0
+		lineageTag: d353376a-62f0-43ef-b2cd-f26b5a1be937
+		summarizeBy: none
+		sourceColumn: DrivAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column BonusMalus
+		dataType: int64
+		formatString: 0
+		lineageTag: a4546e02-ce70-4356-bf53-c647343b9bfa
+		summarizeBy: none
+		sourceColumn: BonusMalus
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehBrand
+		dataType: string
+		lineageTag: ad7f1bfa-7949-4a25-aa4f-2d1607673420
+		summarizeBy: none
+		sourceColumn: VehBrand
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehGas
+		dataType: string
+		lineageTag: 86f19ab2-881b-4337-8333-2c761d842093
+		summarizeBy: none
+		sourceColumn: VehGas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Density
+		dataType: int64
+		formatString: 0
+		lineageTag: 80264b03-08d5-47f9-a08a-25c2f49d88f4
+		summarizeBy: none
+		sourceColumn: Density
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 05c031b2-09eb-4a66-a119-dcf6021d3e8a
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exposure_capped
+		dataType: double
+		lineageTag: 923df38f-c592-4e1e-960a-f4df4bda4ed0
+		summarizeBy: none
+		sourceColumn: Exposure_capped
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Claim_nb
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c66ae3e-8b0e-4a9a-a1ff-fab589ef1eae
+		summarizeBy: none
+		sourceColumn: Claim_nb
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehAge_unknown
+		dataType: string
+		lineageTag: 18d679b2-f3b9-412c-a3de-ba239dba2932
+		summarizeBy: none
+		sourceColumn: VehAge_unknown
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrivAge_Flag
+		dataType: string
+		lineageTag: c053c035-bc97-4f6f-91e8-e2eee4c60591
+		summarizeBy: none
+		sourceColumn: DrivAge_Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimNb_flag
+		dataType: string
+		lineageTag: 5b52648a-1389-4666-9c4d-298ec947af07
+		summarizeBy: none
+		sourceColumn: ClaimNb_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrivAge_band =
+			SWITCH(
+			    TRUE(),
+			    Policies[DrivAge] <= 20, "18-20",
+			    Policies[DrivAge] <= 25, "21-25",
+			    Policies[DrivAge] <= 35, "26-35",
+			    Policies[DrivAge] <= 50, "36-50",
+			    Policies[DrivAge] <= 65, "51-65",
+			    Policies[DrivAge] <= 75, "66-75",
+			    "76+"
+			)
+		dataType: string
+		lineageTag: 76f61eda-106c-45ca-b6f9-e4b105d53b72
+		summarizeBy: none
+		sortByColumn: DrivAge_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column DrivAge_band_order =
+			SWITCH(
+			    TRUE(),
+			    Policies[DrivAge] <= 20, 1,
+			    Policies[DrivAge] <= 25, 2,
+			    Policies[DrivAge] <= 35, 3,
+			    Policies[DrivAge] <= 50, 4,
+			    Policies[DrivAge] <= 65, 5,
+			    Policies[DrivAge] <= 75, 6,
+			    7
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92a55881-0fe2-4ca2-9b49-c33e4bf54591
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehAge_Band
+		dataType: string
+		lineageTag: ad5d637d-6773-4df9-aff2-27d739d688a5
+		summarizeBy: none
+		sourceColumn: VehAge_Band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Policies = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\yash5\Downloads\insurance-claims-analysis\data\freMTPL2freq.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"IDpol", Int64.Type}, {"ClaimNb", Int64.Type}, {"Exposure", type number}, {"Area", type text}, {"VehPower", Int64.Type}, {"VehAge", Int64.Type}, {"DrivAge", Int64.Type}, {"BonusMalus", Int64.Type}, {"VehBrand", type text}, {"VehGas", type text}, {"Density", Int64.Type}, {"Region", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Exposure_capped", each if [Exposure] > 1 then 1 else [Exposure]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Exposure_capped", type number}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Claim_nb", each if [ClaimNb] > 4 then 4 else [ClaimNb]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Claim_nb", Int64.Type}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type2", "VehAge_unknown", each if [VehAge] > 50 then "Unknown" else "Known"),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "DrivAge_Flag", each if [DrivAge] = 99 then "Check" else "OK"),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "ClaimNb_flag", each if [ClaimNb] >= 5 then "High count" else "Normal"),
+				    #"Added Custom5" = Table.AddColumn(#"Added Custom4", "VehAge_Band", each if [VehAge] > 50 then "Unknown" else if [VehAge] = 0 then "0" else if [VehAge] <= 3 then "1-3" else if [VehAge] <= 7 then "4-7" else if [VehAge] <= 12 then "8-12" else if [VehAge] <= 20 then "13-20" else "21+")
+				in
+				    #"Added Custom5"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

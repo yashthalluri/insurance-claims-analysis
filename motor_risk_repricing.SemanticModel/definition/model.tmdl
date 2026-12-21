@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Policies","Claims"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Policies
+ref table Claims
+ref table 'Exposure Cutoff'
+
+ref role 'Area E manager'
+
+ref cultureInfo en-US
+

@@ -1,0 +1,50 @@
+table Claims
+	lineageTag: 11d70a82-0e69-4a2e-8b71-52ca4d4e8109
+
+	measure 'Cost per Policy-Year FY' =
+			VAR cutoff = [Exposure Cutoff Value]
+			RETURN CALCULATE([Cost per Policy-Year], Policies[Exposure_capped] >= cutoff)
+		lineageTag: b810c5a0-90a3-49d3-9e73-6897b2b58ff3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost per Policy-Year capped FY' =
+			VAR cutoff = [Exposure Cutoff Value]
+			RETURN CALCULATE([Cost per Policy-Year (capped)], Policies[Exposure_capped] >= cutoff)
+		lineageTag: 8c3d0843-e65a-474c-a5db-90d762e703ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDpol
+		dataType: int64
+		formatString: 0
+		lineageTag: b9008d78-1957-492e-97af-eafcd9b17687
+		summarizeBy: none
+		sourceColumn: IDpol
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimAmount
+		dataType: double
+		lineageTag: c5f09a5b-0df1-4933-8091-2e2cb0d7bf0b
+		summarizeBy: sum
+		sourceColumn: ClaimAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\yash5\Downloads\insurance-claims-analysis\data\freMTPL2sev.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"IDpol", Int64.Type}, {"ClaimAmount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

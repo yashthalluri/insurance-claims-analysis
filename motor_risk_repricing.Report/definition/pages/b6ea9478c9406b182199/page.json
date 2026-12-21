@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "b6ea9478c9406b182199",
+  "displayName": "Where to Re-price",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

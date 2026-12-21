@@ -1,0 +1,28 @@
+table 'Exposure Cutoff'
+	lineageTag: f2f99060-d450-403d-b524-943a18949783
+
+	measure 'Exposure Cutoff Value' = SELECTEDVALUE('Exposure Cutoff'[Exposure Cutoff], 0.9)
+		lineageTag: 53fd37e5-5300-49d2-bb66-aff9a5f6475c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Exposure Cutoff'
+		lineageTag: 534440d8-4a92-4b21-8fb1-c5c169af6c51
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Exposure Cutoff' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1, 0.1)
+
+	annotation PBI_Id = a182be1404bb4edcbdc73d727707c9b8
+
