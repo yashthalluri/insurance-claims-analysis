@@ -4,6 +4,8 @@
 
 Using 678,013 real French motor policies (freMTPL2), I asked: where should an insurer reprice, and what should it watch next? On full-year policies, drivers aged 18-20 claim about twice as often as 36-50 year olds, and Areas E and F claim about 40% more often than Area A. Area E holds about 9x Area F's exposure, so it moves the most money. Giant claims land unevenly with no pattern by area, so they are a company-wide watch item, not a pricing lever.
 
+![Where to reprice page](images/where_to_reprice.png)
+
 ## Situation
 
 A motor insurer needs to know where its book is losing money. Average claim rates hide the answer, because short policies, missing claim amounts and a few giant claims all distort them.
